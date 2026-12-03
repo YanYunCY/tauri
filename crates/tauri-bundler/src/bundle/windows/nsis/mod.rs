@@ -728,6 +728,7 @@ fn build_nsis_app_installer(
     for c in s.chars() {
       match c {
         '\"' => output.push_str("$\\\""),
+        '\'' => output.push_str("$\\'"),
         '$' => output.push_str("$$"),
         '`' => output.push_str("$\\`"),
         '\n' => output.push_str("$\\n"),
@@ -1527,7 +1528,7 @@ mod tests {
     let mut builder = SettingsBuilder::new()
       .project_out_directory(&out)
       .package_settings(PackageSettings {
-        product_name: "NSIS Template Test".into(),
+        product_name: "Tauri's NSIS Template Test".into(),
         version: "1.0.0".into(),
         description: "NSIS template test".into(),
         homepage: bundle_settings.homepage.clone(),
